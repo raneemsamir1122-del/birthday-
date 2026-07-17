@@ -1,0 +1,412 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    background:#E8D3AD;
+
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+
+
+/* Stars Background */
+
+.stars{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    top:0;
+
+    left:0;
+
+}
+
+
+
+.stars span{
+
+    position:absolute;
+
+    color:white;
+
+    font-size:30px;
+
+    animation:starGlow 3s ease-in-out infinite;
+
+}
+
+
+
+.stars span:nth-child(1){
+    top:10%;
+    left:10%;
+}
+
+
+.stars span:nth-child(2){
+    top:25%;
+    left:30%;
+    animation-delay:1s;
+}
+
+
+.stars span:nth-child(3){
+    top:15%;
+    right:20%;
+    animation-delay:2s;
+}
+
+
+.stars span:nth-child(4){
+    top:45%;
+    right:10%;
+    animation-delay:.5s;
+}
+
+
+.stars span:nth-child(5){
+    bottom:20%;
+    left:20%;
+    animation-delay:1.5s;
+}
+
+
+.stars span:nth-child(6){
+    bottom:30%;
+    right:35%;
+    animation-delay:2s;
+}
+
+
+.stars span:nth-child(7){
+    top:60%;
+    left:50%;
+    animation-delay:3s;
+}
+
+
+.stars span:nth-child(8){
+    top:70%;
+    right:15%;
+    animation-delay:1s;
+}
+
+
+
+@keyframes starGlow{
+
+    0%,100%{
+
+        opacity:.3;
+
+        transform:scale(.6);
+
+    }
+
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.5);
+
+    }
+
+}
+
+
+
+
+
+/* Main Card */
+
+
+.celebration-card{
+
+    text-align:center;
+
+    color:#6B4423;
+
+    z-index:5;
+
+    animation:cardEnter 1.5s ease forwards;
+
+}
+
+
+
+.celebration-card h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:75px;
+
+    margin-bottom:50px;
+
+}
+
+
+
+
+
+/* Details */
+
+
+.info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:35px;
+
+}
+
+
+
+.info p{
+
+    font-size:25px;
+
+    margin:0;
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+    animation:textEnter 1.2s ease forwards;
+
+}
+
+
+
+.info p:nth-child(1){
+
+    animation-delay:.5s;
+
+}
+
+
+.info p:nth-child(2){
+
+    animation-delay:1s;
+
+}
+
+
+.info p:nth-child(3){
+
+    animation-delay:1.5s;
+
+}
+
+
+
+
+@keyframes textEnter{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+
+
+/* Button */
+
+
+button{
+
+    margin-top:45px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#A66A3F;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    animation:pulse 2s infinite;
+
+}
+
+
+
+button:hover{
+
+    transform:scale(1.1);
+
+}
+
+
+
+@keyframes pulse{
+
+    50%{
+
+        transform:scale(1.12);
+
+    }
+
+}
+
+
+
+
+
+/* Pyramids */
+
+
+.pyramids{
+
+    position:absolute;
+
+    bottom:-50px;
+
+    width:100%;
+
+    text-align:center;
+
+    font-size:170px;
+
+    letter-spacing:25px;
+
+    color:#C49A6C;
+
+    opacity:.35;
+
+    z-index:1;
+
+    animation:pyramidFloat 5s infinite alternate;
+
+}
+
+
+
+@keyframes pyramidFloat{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+
+    to{
+
+        transform:translateY(-25px);
+
+    }
+
+}
+
+
+
+
+
+/* Cake */
+
+
+.cake{
+
+    position:absolute;
+
+    top:50px;
+
+    right:70px;
+
+    font-size:75px;
+
+    z-index:3;
+
+    animation:cakeMove 2s infinite ease-in-out;
+
+}
+
+
+
+@keyframes cakeMove{
+
+    50%{
+
+        transform:translateY(-25px) rotate(5deg);
+
+    }
+    @media (max-width:600px){
+
+    .celebration-card{
+        width:90%;
+    }
+
+
+    .celebration-card h1{
+        font-size:45px;
+    }
+
+
+    .info p{
+        font-size:18px;
+        gap:15px;
+    }
+
+
+    .cake{
+        top:20px;
+        right:20px;
+        font-size:45px;
+    }
+
+
+    .pyramids{
+        font-size:80px;
+        bottom:0;
+    }
+
+
+    .stars span{
+        font-size:18px;
+    }
+
+}
